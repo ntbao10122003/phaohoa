@@ -2280,7 +2280,9 @@ const soundManager = {
 // Kick things off.
 
 function setLoadingStatus(status) {
-	document.querySelector('.loading-init__status').textContent = status;
+  const n = document.querySelector('.loading-init__status');
+  if (n) n.textContent = status;
+  else console.warn('[setLoadingStatus] missing .loading-init__status');
 }
 
 // CodePen profile header doesn't need audio, just initialize.
